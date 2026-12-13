@@ -927,13 +927,30 @@
 })();
 </script>
 <script>
-/* Auto-atualização da TV: recarrega sozinho a cada 20 min pegando a versão
-   mais nova do painel (novos slides/stories), sem ninguém mexer na TV. */
+/* Auto-atualização da TV: verifica a cada 3 min se saiu versão nova do
+   painel (novos stories/slides) e recarrega sozinho quando muda.
+   Recarga de manutenção a cada 4h. Ninguém precisa mexer na TV. */
 (function autoRefresh(){
+  function hash(t){var h=0;for(var i=0;i<t.length;i++){h=((h<<5)-h+t.charCodeAt(i))|0;}return h;}
+  function fetchPage(cb){
+    fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})
+      .then(function(r){return r.text();}).then(cb).catch(function(){});
+  }
+  var currentHash=null;
+  fetchPage(function(t){currentHash=hash(t);});
+  setInterval(function(){
+    fetchPage(function(t){
+      var h=hash(t);
+      if(currentHash!==null&&h!==currentHash){
+        try{location.replace(location.pathname+'?v='+Date.now());}
+        catch(e){location.reload();}
+      }
+    });
+  },3*60*1000);
   setTimeout(function(){
-    try{ location.replace(location.pathname + '?v=' + Date.now()); }
-    catch(e){ location.reload(); }
-  }, 20*60*1000);
+    try{location.replace(location.pathname+'?v='+Date.now());}
+    catch(e){location.reload();}
+  },4*60*60*1000);
 })();
 </script>
 </body>
