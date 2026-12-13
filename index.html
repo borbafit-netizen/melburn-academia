@@ -221,7 +221,7 @@
   .progress{position:absolute;left:0;bottom:0;height:calc(var(--u)*.45);background:#fff;width:0;z-index:11}
 
   /* ===== Tela em pé (retrato): o mesmo painel, reorganizado pra vertical ===== */
-  @media (orientation:portrait){
+  @media (orientation:portrait) and (max-width:1px){
     :root{--u:min(1vw,.5625vh);--safe:calc(var(--u)*7)}
     body{background:radial-gradient(120% 70% at 50% 38%,#200607 0%,#050506 62%)}
     .stage{margin-inline:auto;width:min(100dvw,56.25dvh);height:100dvh;box-shadow:0 0 calc(var(--u)*14) rgba(0,0,0,.85)}
@@ -341,7 +341,7 @@
 
   <!-- Take de vídeo · musculação -->
   <section class="slide video-slide" data-duration="7000" aria-label="Vídeo do espaço de musculação">
-    <video class="bg-video" src="assets/asset-01.mp4" poster="assets/asset-02.jpg" data-portrait-src="assets/asset-03.mp4" data-portrait-poster="assets/asset-04.jpg" muted loop playsinline preload="metadata" disablepictureinpicture></video>
+    <video class="bg-video" src="assets/asset-01.mp4" poster="assets/asset-02.jpg" data-portrait-src="assets/asset-03.mp4" data-portrait-poster="assets/asset-04.jpg" autoplay muted defaultmuted loop playsinline webkit-playsinline x5-playsinline preload="auto" disablepictureinpicture></video>
     <div class="shade video-shade"></div>
     <div class="content video-content">
       <p class="kicker rise d1">Melburn Lindóia</p>
@@ -420,7 +420,7 @@
 
   <!-- Take de vídeo · aulas de sala -->
   <section class="slide video-slide" data-duration="7500" aria-label="Vídeo de uma aula de sala em grupo">
-    <video class="bg-video" src="assets/asset-07.mp4" poster="assets/asset-08.jpg" data-portrait-src="assets/asset-09.mp4" data-portrait-poster="assets/asset-10.jpg" muted loop playsinline preload="metadata" disablepictureinpicture></video>
+    <video class="bg-video" src="assets/asset-07.mp4" poster="assets/asset-08.jpg" data-portrait-src="assets/asset-09.mp4" data-portrait-poster="assets/asset-10.jpg" autoplay muted defaultmuted loop playsinline webkit-playsinline x5-playsinline preload="auto" disablepictureinpicture></video>
     <div class="shade video-shade"></div>
     <div class="content video-content">
       <p class="kicker rise d1">Melburn Lindóia</p>
@@ -460,7 +460,7 @@
 
   <!-- Take de vídeo · espaço e halteres -->
   <section class="slide video-slide" data-duration="4500" aria-label="Vídeo da área de halteres">
-    <video class="bg-video" src="assets/asset-13.mp4" poster="assets/asset-14.jpg" data-portrait-src="assets/asset-15.mp4" data-portrait-poster="assets/asset-16.jpg" muted loop playsinline preload="metadata" disablepictureinpicture></video>
+    <video class="bg-video" src="assets/asset-13.mp4" poster="assets/asset-14.jpg" data-portrait-src="assets/asset-15.mp4" data-portrait-poster="assets/asset-16.jpg" autoplay muted defaultmuted loop playsinline webkit-playsinline x5-playsinline preload="auto" disablepictureinpicture></video>
     <div class="shade video-shade"></div>
     <div class="content video-content">
       <p class="kicker rise d1">Melburn Lindóia</p>
@@ -485,7 +485,7 @@
 
   <!-- Take de vídeo · esteiras e cardio -->
   <section class="slide video-slide" data-duration="4500" aria-label="Vídeo da área de esteiras">
-    <video class="bg-video" src="assets/asset-18.mp4" poster="assets/asset-19.jpg" data-portrait-src="assets/asset-20.mp4" data-portrait-poster="assets/asset-21.jpg" muted loop playsinline preload="metadata" disablepictureinpicture></video>
+    <video class="bg-video" src="assets/asset-18.mp4" poster="assets/asset-19.jpg" data-portrait-src="assets/asset-20.mp4" data-portrait-poster="assets/asset-21.jpg" autoplay muted defaultmuted loop playsinline webkit-playsinline x5-playsinline preload="auto" disablepictureinpicture></video>
     <div class="shade video-shade"></div>
     <div class="content video-content">
       <p class="kicker rise d1">Melburn Lindóia</p>
@@ -527,7 +527,7 @@
 
   <!-- Take de vídeo · salão -->
   <section class="slide video-slide" data-duration="6500" aria-label="Vídeo do salão da academia">
-    <video class="bg-video" src="assets/asset-24.mp4" poster="assets/asset-25.jpg" data-portrait-src="assets/asset-26.mp4" data-portrait-poster="assets/asset-27.jpg" muted loop playsinline preload="metadata" disablepictureinpicture></video>
+    <video class="bg-video" src="assets/asset-24.mp4" poster="assets/asset-25.jpg" data-portrait-src="assets/asset-26.mp4" data-portrait-poster="assets/asset-27.jpg" autoplay muted defaultmuted loop playsinline webkit-playsinline x5-playsinline preload="auto" disablepictureinpicture></video>
     <div class="shade video-shade"></div>
     <div class="content video-content">
       <p class="kicker rise d1">Nosso espaço</p>
@@ -622,7 +622,7 @@
   // Takes de vídeo: mudos, sem legenda; só o da tela atual roda.
   // Horizontal é o padrão; se a tela estiver em pé, usa a versão vertical do take.
   var videos=slides.map(function(s){return s.querySelector("video");});
-  var portraitMq=window.matchMedia("(orientation: portrait)");
+  var portraitMq={matches:false,addEventListener:function(){},addListener:function(){}}; // TV horizontal: sempre o take wide
   function applyVideoOrientation(){
     videos.forEach(function(v){
       if(!v) return;
@@ -645,13 +645,25 @@
   else if(portraitMq.addListener) portraitMq.addListener(applyVideoOrientation);
   function playVideo(v){
     if(!v) return;
-    v.muted=true;
-    var p=v.play();
-    if(p&&p.catch) p.catch(function(){});
+    v.muted=true; v.defaultMuted=true; v.volume=0;
+    v.setAttribute("muted",""); v.setAttribute("autoplay","");
+    var p;
+    try{p=v.play();}catch(e){p=null;}
+    if(p&&p.catch) p.catch(function(){
+      setTimeout(function(){ if(playing&&videos[current]===v){try{v.play();}catch(e){}} },600);
+    });
   }
+  // Vigia: se o take da tela atual pausar (TV bloqueou autoplay), tenta de novo
+  setInterval(function(){
+    var v=videos[current];
+    if(playing&&v&&v.paused&&!document.hidden) playVideo(v);
+  },1000);
+  ["pointerdown","touchstart","click","keydown"].forEach(function(ev){
+    document.addEventListener(ev,function(){playVideo(videos[current]);},{passive:true});
+  });
   function preloadNext(){
     var v=videos[(current+1)%slides.length];
-    if(v&&v.preload!=="auto"){v.preload="auto";v.load();}
+    if(v&&v.preload!=="auto"){v.preload="auto";}
   }
 
   function duration(){return parseInt(slides[current].dataset.duration,10)||8000;}
