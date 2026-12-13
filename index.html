@@ -866,5 +866,15 @@
   keepAwake();
 })();
 </script>
+<script>
+/* Auto-atualização da TV: recarrega sozinho a cada 20 min pegando a versão
+   mais nova do painel (novos slides/stories), sem ninguém mexer na TV. */
+(function autoRefresh(){
+  setTimeout(function(){
+    try{ location.replace(location.pathname + '?v=' + Date.now()); }
+    catch(e){ location.reload(); }
+  }, 20*60*1000);
+})();
+</script>
 </body>
 </html>
