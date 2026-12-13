@@ -320,6 +320,24 @@
     .rise,.slide.active .row{animation-duration:.01s}
     .dot{animation:none}
   }
+
+  /* Stories de alunos */
+  .story-bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(38px) brightness(.45);transform:scale(1.15)}
+  .story-img{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);height:100%;aspect-ratio:9/16;object-fit:cover;box-shadow:0 0 90px rgba(0,0,0,.85)}
+  .story-tag{position:absolute;left:calc(var(--u)*5);bottom:calc(var(--u)*7);z-index:3;text-shadow:0 2px 18px rgba(0,0,0,.9)}
+  .story-tag .kicker{font-size:calc(var(--u)*2.2);letter-spacing:.28em;text-transform:uppercase;color:#ffb3ad;font-weight:800}
+  .story-tag .who{font-family:"Anton",sans-serif;font-size:calc(var(--u)*5.2);line-height:1.05;text-transform:uppercase}
+  .story-tag .sub{font-size:calc(var(--u)*2.4);font-weight:600;opacity:.92}
+
+  /* Template: quer aparecer aqui */
+  .cta-slide{background:radial-gradient(90% 120% at 50% 42%,#2a0608 0%,#050506 65%)}
+  .cta-wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 calc(var(--u)*8)}
+  .cta-kicker{font-size:calc(var(--u)*2.4);letter-spacing:.32em;text-transform:uppercase;color:#ffb3ad;font-weight:800;margin-bottom:calc(var(--u)*2)}
+  .cta-title{font-family:"Anton",sans-serif;font-size:calc(var(--u)*11);line-height:.98;text-transform:uppercase}
+  .cta-title .red{color:var(--red2)}
+  .cta-sub{margin-top:calc(var(--u)*3.2);font-size:calc(var(--u)*3.6);font-weight:700}
+  .cta-sub b{color:#fff;background:var(--red);padding:calc(var(--u)*.6) calc(var(--u)*1.6);border-radius:calc(var(--u)*1.2)}
+  .cta-foot{margin-top:calc(var(--u)*2.6);font-size:calc(var(--u)*2.5);opacity:.9;font-weight:600}
 </style>
 </head>
 <body>
@@ -338,6 +356,39 @@
       </div>
     </div>
   </section>
+  <section class="slide story-slide" data-duration="6500" data-story-id="luizblindado88-20261213" aria-label="Story de aluno @luizblindado88">
+    <div class="story-bg" style="background-image:url('assets/story-luizblindado88.jpg')"></div>
+    <img class="story-img" src="assets/story-luizblindado88.jpg" alt="Story de @luizblindado88 treinando na Melburn">
+    <div class="story-tag"><div class="kicker">Quem treinou aqui</div><div class="who">@luizblindado88</div><div class="sub">Marcou a Melburn no story — aparece na TV 📺</div></div>
+  </section>
+
+  <section class="slide story-slide" data-duration="6500" data-story-id="mileenamaartins98-20261213" aria-label="Story de aluno @mileenamaartins98">
+    <div class="story-bg" style="background-image:url('assets/story-mileenamaartins98.jpg')"></div>
+    <img class="story-img" src="assets/story-mileenamaartins98.jpg" alt="Story de @mileenamaartins98 treinando na Melburn">
+    <div class="story-tag"><div class="kicker">Quem treinou aqui</div><div class="who">@mileenamaartins98</div><div class="sub">Marcou a Melburn no story — aparece na TV 📺</div></div>
+  </section>
+
+  <section class="slide story-slide" data-duration="6500" data-story-id="treinador_douglasrocha-20261213" aria-label="Story de aluno @treinador_douglasrocha">
+    <div class="story-bg" style="background-image:url('assets/story-treinador_douglasrocha.jpg')"></div>
+    <img class="story-img" src="assets/story-treinador_douglasrocha.jpg" alt="Story de @treinador_douglasrocha treinando na Melburn">
+    <div class="story-tag"><div class="kicker">Quem treinou aqui</div><div class="who">@treinador_douglasrocha</div><div class="sub">Marcou a Melburn no story — aparece na TV 📺</div></div>
+  </section>
+
+  <section class="slide story-slide" data-duration="6500" data-story-id="heidi_vaz-20261213" aria-label="Story de aluno @heidi_vaz_">
+    <div class="story-bg" style="background-image:url('assets/story-heidi_vaz.jpg')"></div>
+    <img class="story-img" src="assets/story-heidi_vaz.jpg" alt="Story de @heidi_vaz_ treinando na Melburn">
+    <div class="story-tag"><div class="kicker">Quem treinou aqui</div><div class="who">@heidi_vaz_</div><div class="sub">Marcou a Melburn no story — aparece na TV 📺</div></div>
+  </section>
+  <section class="slide cta-slide" data-duration="8000" aria-label="Quer aparecer aqui? Marque o @melburnlindoia nos stories">
+    <div class="cta-wrap">
+      <div class="cta-kicker">Você na TV da Melburn</div>
+      <div class="cta-title">Quer aparecer<br><span class="red">aqui?</span></div>
+      <div class="cta-sub">Marque <b>@melburnlindoia</b> nos stories</div>
+      <div class="cta-foot">Quem marca a academia no treino, aparece aqui 📺</div>
+    </div>
+  </section>
+
+
 
   <!-- Take de vídeo · musculação -->
   <section class="slide video-slide" data-duration="7000" aria-label="Vídeo do espaço de musculação">
@@ -598,6 +649,7 @@
     </div>
   </section>
 
+  
   <header class="topbar">
     <div class="top-row">
       <div class="brand"><span class="name">Melburn <span class="red">Fitness</span></span><span class="unit">Lindóia</span></div>
@@ -667,7 +719,15 @@
   }
 
   function duration(){return parseInt(slides[current].dataset.duration,10)||8000;}
+  function storyShows(id){
+    try{return parseInt(localStorage.getItem("story-shows-"+id)||"0",10)||0;}catch(e){return 0;}
+  }
   function show(index){
+    var target=slides[(index+slides.length)%slides.length];
+    if(target&&target.dataset.storyId){
+      if(storyShows(target.dataset.storyId)>=4){ show(index+1); return; }
+      try{localStorage.setItem("story-shows-"+target.dataset.storyId,String(storyShows(target.dataset.storyId)+1));}catch(e){}
+    }
     slides[current].classList.remove("active");
     slides[current].classList.add("leaving");
     var leaving=slides[current], leavingVideo=videos[current];
