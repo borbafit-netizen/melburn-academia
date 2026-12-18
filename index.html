@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<meta http-equiv="refresh" content="3600">
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
@@ -343,7 +344,7 @@
 </head>
 <body>
 <main class="stage" id="stage" tabindex="-1" aria-label="Painel em loop para alunos da Melburn Fitness Unidade Lindóia">
-  <section class="slide story-slide" data-duration="6500" data-story-id="lucimara_bichieri-20261217-r3" aria-label="Story de aluno @lucimara_bichieri">
+  <section class="slide story-slide active" data-duration="6500" data-story-id="lucimara_bichieri-20261217-r3" aria-label="Story de aluno @lucimara_bichieri">
     <div class="story-bg" style="background-image:url('assets/story-lucimara_bichieri-20261217.jpg')"></div>
     <img class="story-img" src="assets/story-lucimara_bichieri-20261217.jpg" alt="Story de @lucimara_bichieri treinando na Melburn">
     <div class="story-tag"><div class="kicker">Quem treinou aqui</div><div class="who">@lucimara_bichieri</div><div class="sub">Marcou a Melburn no story — aparece na TV 📺</div></div>
@@ -846,7 +847,7 @@
     name.textContent=shown.name;
     time.textContent=fmt(shown.start);
     document.getElementById("nextChip").textContent=dayLabelShort(next)+" · "+fmt(next.start)+" "+next.name;
-    document.getElementById("barNext").textContent=
+    (document.getElementById("barNext")||{}).textContent=
       "Próxima · "+dayLabelShort(next)+" "+fmt(next.start)+" "+next.name;
     document.getElementById("welcomeNext").innerHTML=started
       ? "Na sala agora: <b>"+fmt(started.start)+" "+started.name+"</b>"
@@ -890,7 +891,7 @@
     });
     updateNextClass(now);
   }
-  updateClock(); setInterval(updateClock,20000);
+  try{updateClock();}catch(e){} setInterval(function(){try{updateClock();}catch(e){}},20000);
 
   // Aba oculta: congela o loop e o take; ao voltar, retoma de onde parou
   document.addEventListener("visibilitychange",function(){
@@ -941,5 +942,5 @@
   },4*60*60*1000);
 })();
 </script>
-<!-- force-20261218 --></body>
+<!-- force-20261218c --></body>
 </html>
