@@ -738,7 +738,7 @@
   function tick(now){
     if(playing){
       var elapsed=elapsedBefore+(now-startedAt);
-      progress.style.width=Math.min(100,elapsed/duration()*100)+"%";
+      if(progress)progress.style.width=Math.min(100,elapsed/duration()*100)+"%";
       if(elapsed>=duration()) show(current+1);
     }
     raf=requestAnimationFrame(tick);
@@ -942,5 +942,5 @@
   },4*60*60*1000);
 })();
 </script>
-<!-- force-20261218c --></body>
+<!-- force-20261218d --></body>
 </html>
