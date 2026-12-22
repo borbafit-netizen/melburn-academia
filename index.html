@@ -718,7 +718,7 @@
   function show(index){
     var target=slides[(index+slides.length)%slides.length];
     if(target&&target.dataset.storyId){
-      if(storyShows(target.dataset.storyId)>=4){ show(index+1); return; }
+      if(storyShows(target.dataset.storyId)>=9999){ show(index+1); return; } /* stories giram direto no loop, sem cap (Gabriel 22/12/2026) */
       try{localStorage.setItem("story-shows-"+target.dataset.storyId,String(storyShows(target.dataset.storyId)+1));}catch(e){}
     }
     slides[current].classList.remove("active");
@@ -946,5 +946,5 @@
   },4*60*60*1000);
 })();
 </script>
-<!-- force-20261222 --></body>
+<!-- force-20261222 --><!-- stories-loop-20261222 --></body>
 </html>
